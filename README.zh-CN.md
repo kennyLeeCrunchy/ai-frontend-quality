@@ -1,8 +1,13 @@
-# AI Frontend Quality Skill · v1.5.1
+# AI Frontend Quality Skill · v1.5.2
 
 [English](README.md) | **简体中文**
 
 适合在支持 Agent Skills 的 Codex、Claude Code 或 Cursor 中使用，覆盖 Web、桌面和 AI 客户端的界面设计、实现与审查。
+
+## v1.5.2 风格一致性
+
+- 新增风格一致性规则：先定一次调性，阴影、动效、颜色角色、圆角和间距各自只用少数几档 token，同一语义始终用同一档。
+- 组件只引用 token，不写字面值，新增档位需要理由。审查和验收增加对字面值的搜索。
 
 ## v1.5.1 前后端交互契约
 

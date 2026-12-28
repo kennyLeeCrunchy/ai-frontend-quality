@@ -6,7 +6,7 @@
 
 An open-source Agent Skill for designing, reviewing, and improving web and AI application frontends. It helps coding agents diagnose UI problems, choose appropriate interaction patterns, and implement changes without introducing unnecessary complexity.
 
-**Version:** 1.5.1 · **License:** MIT
+**Version:** 1.5.2 · **License:** MIT
 
 Designed for **Codex**, **Claude Code**, and **Cursor** when they support Agent Skills or an equivalent way to load local instructions. Exact installation and activation behavior depends on your agent version and configuration.
 
@@ -148,6 +148,11 @@ You can attach the ZIP to a coding agent and use this prompt:
 - The package discusses the open-source [Ludi-Herry/desktop-agent-ui](https://github.com/Ludi-Herry/desktop-agent-ui) work and its MIT license. **It does not bundle the author's original scripts.** If using that skill separately, avoid imposing two overlapping rule sets on the same task without reconciling them.
 
 ## Release notes
+
+**v1.5.2 — Visual consistency**
+
+- Add a style-consistency section: pick a tone once, keep shadows, motion, color roles, radii, and spacing to a small set of tokenized levels, and reuse the same level for the same meaning.
+- Components reference tokens instead of literal values; a new level needs a reason. Add a literal-value search to review and acceptance checks.
 
 **v1.5.1 — Frontend–backend interaction contracts**
 
