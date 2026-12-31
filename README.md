@@ -6,7 +6,7 @@
 
 An open-source Agent Skill for designing, reviewing, and improving web and AI application frontends. It helps coding agents diagnose UI problems, choose appropriate interaction patterns, and implement changes without introducing unnecessary complexity.
 
-**Version:** 1.5.2 · **License:** MIT
+**Version:** 1.5.3 · **License:** MIT
 
 Designed for **Codex**, **Claude Code**, and **Cursor** when they support Agent Skills or an equivalent way to load local instructions. Exact installation and activation behavior depends on your agent version and configuration.
 
@@ -143,11 +143,19 @@ You can attach the ZIP to a coding agent and use this prompt:
 
 - This is a **guidance skill**, not a runtime guardrail. It cannot enforce correct behavior in a browser or application by itself.
 - `scripts/audit-ui.py` is a lightweight static heuristic scanner. Its warnings are prompts for investigation, not confirmed root causes; use appropriate browser tools and profilers to verify issues.
-- Files under `examples/` illustrate patterns and require adaptation. Some FastAPI/SSE contract examples are pseudocode, and some Playwright cases describe verification work rather than supplying a complete runnable test suite.
+- Files under `examples/` illustrate patterns and require adaptation. Some Playwright cases describe verification work rather than supplying a complete runnable test suite.
 - UI durations, visual tokens, and patterns referenced from videos or open-source projects are **starting points**, not universal standards. Honor accessibility and `prefers-reduced-motion`.
 - The package discusses the open-source [Ludi-Herry/desktop-agent-ui](https://github.com/Ludi-Herry/desktop-agent-ui) work and its MIT license. **It does not bundle the author's original scripts.** If using that skill separately, avoid imposing two overlapping rule sets on the same task without reconciling them.
 
 ## Release notes
+
+**v1.5.3 — Stay within the request and the frontend**
+
+- Reduce the task API reference to the interface facts the UI depends on. Table design, server code, and execution choices belong to the backend skill.
+- Use one status, `running`, for a task in progress across the references and examples.
+- Keep error codes, raw exceptions, and stack traces in logs; show users a safe message, with one shared fallback for unknown errors.
+- Build only the features, controls, and options in the request. Suggest anything that seems missing and let the user decide.
+- Ask for fixes at the first place the system went wrong, not at the symptom.
 
 **v1.5.2 — Visual consistency**
 

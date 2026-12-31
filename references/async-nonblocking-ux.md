@@ -36,7 +36,7 @@
 ## 建议状态机
 
 ```text
-created → queued → running/streaming → succeeded
+created → queued → running → succeeded
                        ├→ failed
                        └→ cancel_requested → cancelled
 ```
@@ -47,7 +47,7 @@ created → queued → running/streaming → succeeded
 
 - 只有在有可测量的总量和完成量时才展示百分比，例如文件上传。无法估计时，用实际任务阶段或不定进度指示器，例如「排队中」「正在生成」。阶段文案以真实事件为依据。
 - 区分任务状态和连接状态。流连接暂时断开时可提示「正在重连」；已受理的取消显示「停止中」，确认任务取消后才显示「已停止」。
-- 失败、超时或部分完成时，在受影响区域说明发生了什么、草稿或已有输出是否保留，以及适用的下一步，例如重试或查看已有结果。
+- 失败、超时或部分完成时，在受影响区域说明发生了什么、草稿或已有输出是否保留，以及适用的下一步，例如重试或查看已有结果。错误码、HTTP 状态码、原始异常和堆栈只进日志，不显示给用户；遇到未知错误用统一的兜底文案。
 - 流式界面让普通状态变化可被读屏感知且不移动焦点，例如用独立的 `role="status"` 区域提示重连、完成或失败。将频繁更新的正文与状态区分开，避免每个 token 都触发播报。
 
 参考 [Apple HIG · Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators)、[Apple HIG · Feedback](https://developer.apple.com/design/human-interface-guidelines/feedback) 与 [W3C 状态消息](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)。

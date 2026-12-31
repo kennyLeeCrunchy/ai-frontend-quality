@@ -11,7 +11,7 @@ type PendingSend = { message: string; idempotencyKey: string };
 type ChatUiState = { draft: string; creating: boolean; error: string | null; pendingSend: PendingSend | null };
 const DEFAULT_UI: ChatUiState = { draft: '', creating: false, error: null, pendingSend: null };
 const TASK_LABEL: Record<Task['status'], string> = {
-  queued: '排队中', running: '处理中', streaming: '正在生成',
+  queued: '排队中', running: '正在生成',
   cancel_requested: '正在停止', succeeded: '已完成', failed: '处理失败', cancelled: '已停止',
 };
 

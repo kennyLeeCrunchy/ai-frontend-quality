@@ -6,7 +6,7 @@
  * 必须保证事件已持久化、任务状态可查询、客户端有权访问。
  */
 
-export type TaskStatus = 'queued' | 'running' | 'streaming' | 'cancel_requested' | 'succeeded' | 'failed' | 'cancelled';
+export type TaskStatus = 'queued' | 'running' | 'cancel_requested' | 'succeeded' | 'failed' | 'cancelled';
 export type Task = {
   taskId: string;
   conversationId: string;
@@ -76,7 +76,7 @@ class TaskManager {
       const current = this.snapshot[taskId];
       if (!current || event.seq <= current.lastSeq) return; // 重放去重
       this.set(taskId, old => {
-        const nextStatus: TaskStatus = event.type === 'delta' ? 'streaming' : event.type;
+        const nextStatus: TaskStatus = event.type === 'delta' ? 'running' : event.type;
         return {
           ...old,
           lastSeq: event.seq,

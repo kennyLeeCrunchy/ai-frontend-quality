@@ -1,8 +1,16 @@
-# AI Frontend Quality Skill · v1.5.2
+# AI Frontend Quality Skill · v1.5.3
 
 [English](README.md) | **简体中文**
 
 适合在支持 Agent Skills 的 Codex、Claude Code 或 Cursor 中使用，覆盖 Web、桌面和 AI 客户端的界面设计、实现与审查。
+
+## v1.5.3 不主动加功能，只留接口约定
+
+- 任务接口参考只保留界面依赖的接口事实，建表、服务端代码和执行方式的选择归后端 skill。
+- 进行中的任务统一用 `running` 状态，参考和示例保持一致。
+- 错误码、原始异常和堆栈只进日志，不显示给用户，未知错误用统一的兜底文案。
+- 只做需求里有的功能、控件和选项，觉得缺了什么先提出来，由用户决定。
+- 修复时在系统第一次出错的位置动手，不在症状处叠加补丁。
 
 ## v1.5.2 风格一致性
 
@@ -99,7 +107,7 @@ ai-frontend-quality/
 
 ## 备注
 
-- `examples/` 是 **参考代码**，不是无需调整就能集成的完整项目；其中 FastAPI 端点合约为伪代码。
+- `examples/` 是 **参考代码**，不是无需调整就能集成的完整项目。
 - `scripts/audit-ui.py` 只是寻找可疑写法的静态扫描器，不能替代 DevTools/Profiler 的根因诊断。
 - Skill 本身只是行为指引，不会在代码或浏览器层面强制拦截开发行为。
 

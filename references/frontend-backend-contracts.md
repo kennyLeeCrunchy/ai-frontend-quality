@@ -5,7 +5,7 @@
 | 场景 | 参考 |
 |---|---|
 | 任务继续执行、断线重连、取消、进度与恢复提示 | [异步交互与任务](async-nonblocking-ux.md) |
-| SSE 游标补播、任务快照、持久化与恢复接口 | [任务接口参考](backend-sse-contract.md) |
+| 任务创建、查询、SSE 游标补播、快照与取消的接口 | [任务接口约定](backend-sse-contract.md) |
 | 文件上传、服务端处理、附件可用状态、失败与取消 | [文件上传与附件](file-upload-contract.md) |
 | 自动保存、乐观更新、版本冲突、多窗口编辑 | [保存与冲突](save-conflict-contract.md) |
 | 登录过期、重新登录、权限撤销、账号切换 | [会话与权限](session-permission-contract.md) |

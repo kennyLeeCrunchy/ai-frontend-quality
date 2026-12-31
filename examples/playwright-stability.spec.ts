@@ -32,13 +32,13 @@ test('生成中可以切换对话、编辑工作区，生成结果仍归原会�
   await page.goto('/chats/A');
   // 测试后端请固定可控地模拟 SSE 长任务，防止真实模型返回太快导致不稳定。
   await page.getByTestId('send-message').click();
-  await expect(page.getByTestId('task-status')).toContainText(/queued|running|streaming/);
+  await expect(page.getByTestId('task-status')).toContainText(/queued|running/);
   await page.getByTestId('chat-B').click();
   await expect(page).toHaveURL(/\/chats\/B/);
   await page.getByTestId('edit-workspace').click();
   await expect(page.getByTestId('editor')).toBeEnabled();
   await page.getByTestId('chat-A').click();
-  await expect(page.getByTestId('task-status')).toContainText(/streaming|succeeded/);
+  await expect(page.getByTestId('task-status')).toContainText(/running|succeeded/);
   // 服务端需要验证任务不会因为导航触发取消。
 });
 
